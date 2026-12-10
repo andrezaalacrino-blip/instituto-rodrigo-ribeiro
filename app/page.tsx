@@ -26,7 +26,25 @@ function positions(id:string,cota:number):Slot[]{
 const white=id==="white",dark=id==="dark",geo=!white&&!dark;
 if(cota===0)return [slot("Frente · área central",white?27:27,white?68:65,20,10),slot("Costas · acima do número",74,geo?26:32,20,geo?10:4.5),slot("Costas · área inferior",74,geo?82:79,22,10)];
 if(cota===1)return [slot("Manga direita",7,37,7.4,5.5,15),slot("Manga esquerda",43.8,37,7.4,5.5,-15)];
-if(cota===2)return [slot("Frente · ombro direito",white?18.5:17.5,20,9,4),slot("Frente · ombro esquerdo",white?36.5:37,20,9,4),slot("Frente · inferior direito",19,86,10,4.5),slot("Frente · inferior esquerdo",35,86,10,4.5),slot("Costas · abaixo do número / direita",67.5,geo?65:67,10,4.5),slot("Costas · abaixo do número / esquerda",81.5,geo?65:67,10,4.5)];
+if(cota===2){
+  // Calibrated individually against each full front/back mockup.
+  // Percentages use the complete source image, not the garment silhouette.
+  const lower:Record<string,[number,number,number]> = {
+    dark:[19,34.5,77],
+    white:[19.5,35,80],
+    "geo-orange":[19,34,80],
+    "geo-white":[20,34.5,81]
+  };
+  const [rightX,leftX,lowerY]=lower[id]??lower.dark;
+  return [
+    slot("Frente · ombro direito",white?18.5:17.5,20,9,4),
+    slot("Frente · ombro esquerdo",white?36.5:37,20,9,4),
+    slot("Frente · inferior direito",rightX,lowerY,10,4.5),
+    slot("Frente · inferior esquerdo",leftX,lowerY,10,4.5),
+    slot("Costas · abaixo do número / direita",67.5,geo?65:67,10,4.5),
+    slot("Costas · abaixo do número / esquerda",81.5,geo?65:67,10,4.5)
+  ];
+}
 return [];
 }
 function loadImage(src:string){return new Promise<HTMLImageElement>((resolve,reject)=>{const img=new Image();img.onload=()=>resolve(img);img.onerror=reject;img.src=src;});}
