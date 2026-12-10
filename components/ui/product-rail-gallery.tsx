@@ -500,8 +500,38 @@ function SideArt({ uid, kind, color, trim }: { uid: string; kind: GarmentKind; c
   );
 }
 
+// Contours traced from the original institutional mockups, not color-keyed cutouts.
+// Coordinates use a common 768-wide source reference; the SVG keeps the original
+// full-resolution image and clips only its outside silhouette.
+type UniformFace = [number, number, number, number, string];
+const UNIFORM_PHOTOS: Record<string, [number, [UniformFace, UniformFace]]> = {"dark":[576,[[16,45,373,466,"158,45 137,66 72,105 58,119 35,164 16,220 17,225 41,238 41,252 83,261 92,244 100,290 96,321 97,357 92,368 92,391 84,410 71,484 88,495 107,499 236,505 295,499 326,492 335,485 331,453 314,395 314,376 309,364 306,303 312,243 319,262 339,260 353,255 354,240 386,224 366,143 357,122 340,103 289,74 256,45 228,48"],[386,48,366,459,"513,48 491,72 433,108 423,118 399,159 386,212 390,232 404,241 405,256 446,264 454,247 459,271 461,324 455,341 455,358 426,456 423,484 437,493 465,501 522,506 618,505 656,501 687,493 699,486 700,477 669,353 670,330 665,315 667,279 675,245 682,263 712,259 739,248 739,234 751,224 726,150 710,120 694,104 631,68 615,49"]]],"white":[509,[[10,27,382,451,"154,27 141,43 74,83 56,101 37,133 10,213 14,219 33,229 70,239 86,239 95,220 101,261 100,333 94,347 95,363 76,426 71,457 86,467 106,472 178,477 272,474 324,464 332,458 332,447 307,334 306,250 312,220 318,238 331,240 383,224 382,213 391,207 379,177 364,116 354,97 338,80 270,45 269,39 257,27"],[385,29,373,449,"513,29 495,50 437,83 424,95 408,124 386,187 392,207 385,212 385,223 437,239 448,239 454,224 459,289 455,307 456,332 449,348 449,365 440,381 424,456 439,466 456,471 513,477 627,476 689,464 699,456 684,381 676,362 675,343 666,326 669,314 667,263 674,222 680,240 694,241 730,231 757,216 744,184 728,126 682,76 645,57 615,29"]]],"geo-orange":[576,[[11,22,387,519,"160,22 138,44 70,80 53,95 35,130 11,238 22,244 65,255 83,254 89,238 94,243 99,301 97,369 69,516 82,524 124,531 190,535 292,532 324,526 340,517 310,360 313,251 317,233 324,254 356,252 385,245 395,239 397,232 382,176 375,128 362,97 346,81 290,53 256,22"],[376,22,382,519,"517,24 509,27 489,51 437,83 427,93 429,113 405,137 387,188 393,223 389,232 390,245 418,254 440,253 446,232 449,243 450,356 419,515 438,526 473,532 576,535 658,532 685,525 698,516 675,380 668,357 665,299 671,233 678,253 682,255 725,251 757,238 731,137 718,105 700,85 634,52 612,27 590,22"]]],"geo-white":[576,[[22,40,405,512,"177,40 159,56 161,68 150,80 136,87 120,88 43,160 22,259 47,267 99,274 104,255 109,254 117,322 116,392 111,411 115,432 100,482 105,497 95,536 122,545 214,551 294,549 339,541 354,534 346,503 344,451 330,395 339,253 344,257 349,274 384,270 426,258 408,178 387,119 361,89 298,58 280,55 274,40"],[362,39,383,512,"507,42 497,46 489,57 502,60 502,65 469,90 435,93 415,113 399,135 388,154 369,201 369,240 373,263 392,270 429,280 440,254 448,348 439,390 441,410 437,413 432,438 435,468 419,535 463,547 510,550 626,549 657,544 684,532 659,413 648,340 657,255 661,256 669,280 691,280 744,264 716,143 704,117 688,99 611,63 597,45 579,40"]]],"tank-dark":[512,[[71,12,292,490,"97,44 97,101 83,167 91,188 100,236 103,303 96,333 95,364 89,375 90,396 82,421 72,481 85,494 140,499 203,501 254,501 300,499 352,494 362,482 343,364 342,312 338,295 342,230 360,167 347,103 349,46 284,19 277,12 236,18 207,18 167,12 145,26"],[402,12,292,490,"492,12 472,25 419,45 424,99 408,168 415,182 428,244 426,298 429,327 402,479 413,491 423,495 467,498 550,501 646,497 687,489 693,478 677,399 674,365 666,339 668,301 664,273 673,209 687,167 672,111 671,72 675,45 624,26 602,12 570,15"]]],"tank-white":[512,[[75,12,288,490,"167,12 153,26 97,49 98,104 83,168 96,218 102,296 96,306 96,353 89,364 91,389 86,394 87,409 81,417 75,469 81,476 79,488 99,496 140,498 223,501 317,497 350,492 362,477 352,405 347,393 349,376 342,356 345,340 341,330 343,303 339,291 343,222 352,183 359,169 345,106 347,48 308,32 289,31 288,22 276,12 236,18 205,18"],[400,12,294,490,"490,12 471,26 420,48 422,112 408,167 419,197 424,228 428,319 422,345 425,364 416,384 415,412 410,421 400,476 411,490 428,496 454,497 550,501 658,496 684,490 693,476 675,370 669,353 670,329 662,283 670,216 684,169 670,104 674,47 638,34 602,12 558,16"]]],"polo":[478,[[30,22,367,443,"168,24 147,57 81,95 68,109 55,136 30,214 41,224 81,237 100,238 107,224 112,295 106,343 100,356 85,444 95,449 103,456 157,461 279,461 326,456 338,448 342,440 331,386 317,344 313,279 320,225 326,237 346,236 390,223 396,217 370,130 359,108 343,91 281,57 261,25 251,22"],[376,22,357,444,"516,24 506,32 491,64 433,96 419,111 407,134 391,192 394,204 389,211 389,222 433,238 453,236 458,225 463,286 429,445 440,455 478,461 616,462 671,456 682,447 686,439 662,341 662,327 655,309 657,229 659,225 666,237 688,236 715,228 732,218 710,136 699,113 683,96 621,61 603,26 589,22"]]]};
 function Photo({ src, alt, full }: { src: string; alt: string; full: boolean }) {
-  return <img src={src} alt={alt} draggable={false} className={`pointer-events-none absolute inset-x-0 bottom-0 size-auto w-full select-none object-contain object-top ${full ? "top-0 h-full" : "top-[8%] h-[92%]"}`} />;
+  const clip = React.useId().replace(/[^a-zA-Z0-9_-]/g, "");
+  const match = src.match(/\/assets\/([a-z-]+)-(front|back)\.webp$/);
+  const entry = match ? UNIFORM_PHOTOS[match[1]] : undefined;
+  if (entry && match) {
+    const [height, faces] = entry;
+    const [x, y, w, h, outline] = faces[match[2] === "back" ? 1 : 0];
+    // Shared viewbox dimensions guarantee the front and back keep equal scale.
+    const width = Math.max(faces[0][2], faces[1][2]) + 6;
+    const sharedH = Math.max(faces[0][3], faces[1][3]) + 4;
+    return <svg role={alt ? "img" : undefined} aria-label={alt || undefined} aria-hidden={alt ? undefined : true}
+      viewBox={`${x + w / 2 - width / 2} ${y - 1} ${width} ${sharedH}`}
+      preserveAspectRatio="xMidYMin meet"
+      className="pointer-events-none absolute inset-x-0 w-full select-none overflow-visible"
+      style={{ top: full ? "0%" : `${36 / VB_H * 100}%`, height: full ? "100%" : `${(VB_H - 36) / VB_H * 100}%` }}>
+      <defs><clipPath id={`uniform-${clip}`}><polygon points={outline}/></clipPath></defs>
+      <image href={`/assets/${match[1]}.webp`} x="0" y="0" width="768" height={height} preserveAspectRatio="none" clipPath={`url(#uniform-${clip})`}/>
+    </svg>;
+  }
+  return <img src={src} alt={alt} draggable={false} className="pointer-events-none absolute inset-x-0 w-full select-none object-contain object-top" style={{top: full ? 0 : "11.613%",height:full ? "100%" : "88.387%"}} />;
+}
+function PhotoHanger({ uid, material }: { uid: string; material: "wood" | "matte" | "none" }) {
+  if (material === "none") return null;
+  return <svg aria-hidden="true" viewBox={`0 0 ${VB_W} ${VB_H}`} preserveAspectRatio="xMidYMin meet" className="absolute inset-0 size-full overflow-visible text-foreground/85">
+    <path d="M80,42 Q92,36 100,36 Q108,36 120,42" fill="none" stroke="currentColor" strokeWidth="6" strokeLinecap="round"/>
+    <Hook uid={uid}/>
+  </svg>;
 }
 
 type Sim = {
@@ -967,8 +997,7 @@ export function ClothingRailHero({
           const color = item.color ?? "var(--color-muted-foreground)";
           const trim = item.trim ?? mix(color, -0.12);
           const turned = active === i;
-          const mask = item.image ? `url("${item.image}")` : silhouetteMask(kind, "front");
-          const photoBox = hanger === "none" ? "inset-0" : "inset-x-0 bottom-0 top-[8%]";
+          const mask = silhouetteMask(kind, "front");
           return (
             <button
               key={item.id}
@@ -987,7 +1016,7 @@ export function ClothingRailHero({
             >
               <span ref={(node) => { swings.current[i] = node; }} className="absolute inset-0" style={{ transformOrigin: `50% ${(HOOK_TOP / VB_H) * 100}%` }}>
                 <span aria-hidden="true" className="pointer-events-none absolute inset-0" style={{ filter: `blur(${Math.max(3, h * 0.022).toFixed(1)}px)` }}>
-                  <span ref={(node) => { shadows.current[i] = node; }} className={`absolute block bg-black opacity-[0.16] dark:opacity-60 ${item.image ? photoBox : "inset-0"}`} style={{ WebkitMask: `${mask} top center / contain no-repeat`, mask: `${mask} top center / contain no-repeat` }} />
+                  <span ref={(node) => { shadows.current[i] = node; }} className={`absolute block bg-black opacity-[0.16] dark:opacity-60 ${item.image ? "hidden" : "inset-0"}`} style={{ WebkitMask: `${mask} top center / contain no-repeat`, mask: `${mask} top center / contain no-repeat` }} />
                 </span>
                 {(item.sideImage || !item.image) && (
                   <span ref={(node) => { sides.current[i] = node; }} data-face="side" className="absolute inset-0" style={{ transform: `perspective(${PERSPECTIVE}px) rotateY(0deg)` }}>
@@ -997,13 +1026,13 @@ export function ClothingRailHero({
                 )}
                 <span ref={(node) => { turns.current[i] = node; }} data-turn className="absolute inset-0 rounded-lg [transform-style:preserve-3d]" style={{ transform: `perspective(${PERSPECTIVE}px) rotateY(${REST}deg)`, opacity: item.image && !item.sideImage ? 1 : 0 }}>
                   {(["front", "back"] as const).map((side) => (
-                    <span key={side} data-face={side} className="absolute inset-0 [backface-visibility:hidden]" style={{ transform: side === "back" ? "rotateY(180deg)" : undefined, ["--garment-color" as string]: color, ["--garment-under" as string]: mix(color, -0.42) }}>
-                      <Hanger uid={uid} side={side} kind={item.image ? null : kind} material={hanger} />
+                    <span key={side} data-face={side} className="absolute inset-0 [backface-visibility:hidden]" style={{ backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden", transform: side === "back" ? "rotateY(180deg)" : undefined, ["--garment-color" as string]: color, ["--garment-under" as string]: mix(color, -0.42) }}>
+                      {item.image ? <PhotoHanger uid={uid} material={hanger} /> : <Hanger uid={uid} side={side} kind={kind} material={hanger} />}
                       <span ref={side === "front" ? (node) => { drapes.current[i] = node; } : undefined} data-drape className="absolute inset-0 origin-top [transform:skewX(var(--drape,0deg))]" style={side === "back" ? { transform: "skewX(calc(var(--drape, 0deg) * -1))" } : undefined}>
                         {item.image
                           ? <Photo src={(side === "back" ? item.backImage : undefined) ?? item.image} alt="" full={hanger === "none"} />
                           : <Fabric uid={uid} kind={kind} side={side} color={color} trim={trim} />}
-                        <span ref={side === "front" ? (node) => { shades.current[i] = node; } : undefined} className={`pointer-events-none absolute bg-black ${item.image ? photoBox : "inset-0"}`} style={{ opacity: "var(--shade, 0.2)", WebkitMask: `${item.image ? `url("${(side === "back" ? item.backImage : undefined) ?? item.image}")` : silhouetteMask(kind, side)} top center / contain no-repeat`, mask: `${item.image ? `url("${(side === "back" ? item.backImage : undefined) ?? item.image}")` : silhouetteMask(kind, side)} top center / contain no-repeat` }} />
+                        <span ref={side === "front" ? (node) => { shades.current[i] = node; } : undefined} className={`pointer-events-none absolute bg-black ${item.image ? "hidden" : "inset-0"}`} style={{ opacity: "var(--shade, 0.2)", WebkitMask: `${item.image ? `url("${(side === "back" ? item.backImage : undefined) ?? item.image}")` : silhouetteMask(kind, side)} top center / contain no-repeat`, mask: `${item.image ? `url("${(side === "back" ? item.backImage : undefined) ?? item.image}")` : silhouetteMask(kind, side)} top center / contain no-repeat` }} />
                       </span>
                     </span>
                   ))}
@@ -1188,8 +1217,8 @@ function Detail({ uid, item, index, total, hanger, labels, reduced, source, onLi
       >
         <div ref={spinRef} className="absolute inset-0 [transform-style:preserve-3d]">
           {(["front", "back"] as const).map((face) => (
-            <div key={face} className="absolute inset-0 [backface-visibility:hidden]" style={{ transform: face === "back" ? "rotateY(180deg)" : undefined, ["--garment-color" as string]: color, ["--garment-under" as string]: mix(color, -0.42) }}>
-              <Hanger uid={uid} side={face} kind={item.image ? null : kind} material={hanger} />
+            <div key={face} className="absolute inset-0 [backface-visibility:hidden]" style={{ backfaceVisibility: "hidden", WebkitBackfaceVisibility: "hidden", transform: face === "back" ? "rotateY(180deg)" : undefined, ["--garment-color" as string]: color, ["--garment-under" as string]: mix(color, -0.42) }}>
+              {item.image ? <PhotoHanger uid={uid} material={hanger} /> : <Hanger uid={uid} side={face} kind={kind} material={hanger} />}
               {item.image
                 ? <Photo src={(face === "back" ? item.backImage : undefined) ?? item.image} alt={face === "front" ? item.name : ""} full={hanger === "none"} />
                 : <Fabric uid={uid} kind={kind} side={face} color={color} trim={trim} />}
